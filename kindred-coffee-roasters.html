@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kindred Coffee Roasters — Small-Batch Coffee, Durban</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B1B14;
+    --tan:#D4A574;
+    --ember:#C5602A;
+    --ivory:#F2E8DC;
+    --green:#3D4A35;
+    --paper:#FBF6EF;
+    --line: rgba(43,27,20,0.14);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  img{max-width:100%;display:block;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ===== Nav ===== */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 32px;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.3rem;
+    letter-spacing:-0.02em;
+  }
+  .logo span{color:var(--ember);}
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-size:0.95rem;
+    font-weight:500;
+  }
+  .nav-links a{
+    position:relative;
+    padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1.5px;
+    background:var(--ember);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--ink);
+    color:var(--ivory);
+    padding:10px 20px;
+    border-radius:3px;
+    font-size:0.9rem;
+    font-weight:600;
+  }
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;}
+  .menu-toggle svg{width:26px;height:26px;}
+
+  /* ===== Hero ===== */
+  .hero{
+    background:var(--ink);
+    color:var(--ivory);
+    padding:110px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-size:0.8rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--tan);
+    font-weight:600;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:28px;height:1px;
+    background:var(--tan);
+  }
+  .hero h1{
+    font-size:3.6rem;
+    line-height:1.05;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--tan);
+  }
+  .hero p{
+    font-size:1.1rem;
+    color:rgba(242,232,220,0.78);
+    max-width:440px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;
+    padding:14px 28px;
+    border-radius:3px;
+    font-weight:600;
+    font-size:0.95rem;
+    transition:transform 0.2s ease, opacity 0.2s ease;
+  }
+  .btn-primary{background:var(--ember);color:var(--ivory);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid rgba(242,232,220,0.4);color:var(--ivory);}
+  .btn-ghost:hover{border-color:var(--ivory);}
+
+  .hero-visual{
+    position:relative;
+    aspect-ratio:1/1.05;
+    border-radius:6px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(212,165,116,0.25), transparent 55%),
+      linear-gradient(160deg, #3a2418, #1c120c);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+  }
+  .bean-mark{
+    width:55%;
+  }
+
+  /* ===== Roast Journey (signature element) ===== */
+  .journey{
+    padding:100px 0 80px;
+    background:var(--paper);
+  }
+  .section-head{
+    max-width:560px;
+    margin-bottom:60px;
+  }
+  .section-head .eyebrow{color:var(--ember);}
+  .section-head .eyebrow::before{background:var(--ember);}
+  .section-head h2{font-size:2.3rem;color:var(--ink);}
+  .section-head p{color:rgba(43,27,20,0.65);margin-top:14px;font-size:1.05rem;}
+
+  .roast-track{
+    position:relative;
+    padding:40px 0 20px;
+  }
+  .roast-line{
+    position:relative;
+    height:6px;
+    border-radius:6px;
+    background:linear-gradient(90deg, #8BAA5A 0%, #C99A4B 28%, #A8651F 55%, #5E3A1E 78%, #2B1B14 100%);
+    margin-bottom:46px;
+  }
+  .roast-stops{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .roast-stop{
+    position:relative;
+  }
+  .roast-stop::before{
+    content:'';
+    position:absolute;
+    top:-66px;
+    left:0;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--ink);
+    border:3px solid var(--paper);
+    box-shadow:0 0 0 1px var(--line);
+  }
+  .roast-stop h3{
+    font-size:1.05rem;
+    margin-bottom:8px;
+  }
+  .roast-stop p{
+    font-size:0.92rem;
+    color:rgba(43,27,20,0.62);
+  }
+  .roast-tag{
+    display:inline-block;
+    font-size:0.72rem;
+    font-weight:600;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:4px 10px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+
+  /* ===== Menu / Tasting notes ===== */
+  .menu-section{
+    background:var(--ink);
+    color:var(--ivory);
+    padding:100px 0;
+  }
+  .menu-section .section-head .eyebrow{color:var(--tan);}
+  .menu-section .section-head .eyebrow::before{background:var(--tan);}
+  .menu-section .section-head h2{color:var(--ivory);}
+  .menu-section .section-head p{color:rgba(242,232,220,0.62);}
+
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:rgba(242,232,220,0.14);
+    border:1px solid rgba(242,232,220,0.14);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .menu-card{
+    background:var(--ink);
+    padding:34px 30px;
+  }
+  .menu-card h3{
+    font-size:1.25rem;
+    margin-bottom:6px;
+  }
+  .menu-origin{
+    font-size:0.82rem;
+    color:var(--tan);
+    margin-bottom:16px;
+    letter-spacing:0.02em;
+  }
+  .notes-row{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .note-pill{
+    font-size:0.72rem;
+    border:1px solid rgba(242,232,220,0.3);
+    padding:4px 10px;
+    border-radius:20px;
+    color:rgba(242,232,220,0.85);
+  }
+  .menu-price{
+    font-family:'Fraunces', serif;
+    font-size:1.4rem;
+    color:var(--tan);
+  }
+
+  /* ===== About ===== */
+  .about{
+    padding:100px 0;
+  }
+  .about .wrap{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:70px;
+    align-items:start;
+  }
+  .about-image{
+    aspect-ratio:4/5;
+    border-radius:6px;
+    background:linear-gradient(150deg, var(--tan), #B07A45);
+    position:relative;
+    overflow:hidden;
+  }
+  .about-image::after{
+    content:'KINDRED · EST. 2019';
+    position:absolute;
+    bottom:24px; left:24px;
+    color:var(--ink);
+    font-weight:700;
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+    background:rgba(251,246,239,0.85);
+    padding:8px 14px;
+    border-radius:4px;
+  }
+  .about h2{font-size:2.2rem;margin-bottom:20px;}
+  .about p{
+    color:rgba(43,27,20,0.7);
+    font-size:1.05rem;
+    margin-bottom:18px;
+    max-width:520px;
+  }
+  .stat-row{
+    display:flex;
+    gap:48px;
+    margin-top:36px;
+    padding-top:32px;
+    border-top:1px solid var(--line);
+  }
+  .stat strong{
+    font-family:'Fraunces', serif;
+    font-size:2rem;
+    color:var(--ember);
+    display:block;
+  }
+  .stat span{
+    font-size:0.85rem;
+    color:rgba(43,27,20,0.6);
+  }
+
+  /* ===== Visit / Footer ===== */
+  .visit{
+    background:var(--green);
+    color:var(--ivory);
+    padding:90px 0;
+    text-align:center;
+  }
+  .visit h2{font-size:2.4rem;margin-bottom:16px;}
+  .visit p{color:rgba(242,232,220,0.75);max-width:480px;margin:0 auto 34px;font-size:1.05rem;}
+  .visit-details{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    margin-top:50px;
+    flex-wrap:wrap;
+  }
+  .visit-detail{font-size:0.95rem;}
+  .visit-detail strong{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:1.1rem;
+    margin-bottom:6px;
+    color:var(--tan);
+  }
+
+  footer{
+    background:var(--ink);
+    color:rgba(242,232,220,0.5);
+    padding:36px 0;
+    font-size:0.85rem;
+    text-align:center;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-visual{order:-1;max-width:280px;margin:0 auto 20px;}
+    .hero h1{font-size:2.5rem;}
+    .roast-stops{grid-template-columns:1fr 1fr;row-gap:50px;}
+    .menu-grid{grid-template-columns:1fr;}
+    .about .wrap{grid-template-columns:1fr;}
+    .about-image{max-width:320px;}
+    .stat-row{gap:32px;}
+    .visit-details{gap:30px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--ember);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Kindred<span>.</span></a>
+    <div class="nav-links">
+      <a href="#journey">Our Roast</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a href="#visit" class="nav-cta">Find Us</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Small-Batch Roastery · Durban</p>
+      <h1>Coffee, roasted<br><em>with intention.</em></h1>
+      <p>We source directly from farms across East Africa and roast in small batches every week, right here in Durban. No shortcuts, no filler beans — just coffee worth slowing down for.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">See the Menu</a>
+        <a href="#visit" class="btn btn-ghost">Visit the Roastery</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="bean-mark" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 10C50 10 15 60 15 120C15 180 50 230 100 230C150 230 185 180 185 120C185 60 150 10 100 10Z" stroke="#D4A574" stroke-width="2" opacity="0.5"/>
+        <path d="M100 25C160 70 160 170 100 215" stroke="#D4A574" stroke-width="2.5" opacity="0.8"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">From Farm to Cup</p>
+      <h2>The roast journey</h2>
+      <p>Every bag tells you exactly where it's been. Here's what that journey looks like, batch by batch.</p>
+    </div>
+    <div class="roast-track">
+      <div class="roast-line"></div>
+      <div class="roast-stops">
+        <div class="roast-stop">
+          <span class="roast-tag" style="background:rgba(139,170,90,0.15); color:#5C7A3C;">Green</span>
+          <h3>Sourced</h3>
+          <p>Raw beans arrive from partner farms in Ethiopia, Kenya, and Rwanda.</p>
+        </div>
+        <div class="roast-stop">
+          <span class="roast-tag" style="background:rgba(201,154,75,0.18); color:#8A6726;">Light</span>
+          <h3>First crack</h3>
+          <p>Roasted in 12kg batches, pulled early to preserve bright, fruity acidity.</p>
+        </div>
+        <div class="roast-stop">
+          <span class="roast-tag" style="background:rgba(168,101,31,0.18); color:#8A4F1A;">Medium</span>
+          <h3>Balanced</h3>
+          <p>Held longer for body and sweetness — our house standard for espresso.</p>
+        </div>
+        <div class="roast-stop">
+          <span class="roast-tag" style="background:rgba(43,27,20,0.12); color:#2B1B14;">Dark</span>
+          <h3>Bagged</h3>
+          <p>Rested 48 hours, then sealed and dated — never sold past 21 days old.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">This Week's Beans</p>
+      <h2>On the menu</h2>
+      <p>Our single-origin lineup rotates with the harvest. Here's what's pouring right now.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <h3>Yirgacheffe</h3>
+        <p class="menu-origin">Ethiopia · Washed · Light Roast</p>
+        <div class="notes-row">
+          <span class="note-pill">Bergamot</span>
+          <span class="note-pill">Stone fruit</span>
+          <span class="note-pill">Floral</span>
+        </div>
+        <p class="menu-price">R42</p>
+      </div>
+      <div class="menu-card">
+        <h3>Nyeri AA</h3>
+        <p class="menu-origin">Kenya · Washed · Medium Roast</p>
+        <div class="notes-row">
+          <span class="note-pill">Blackcurrant</span>
+          <span class="note-pill">Tomato</span>
+          <span class="note-pill">Bright acidity</span>
+        </div>
+        <p class="menu-price">R45</p>
+      </div>
+      <div class="menu-card">
+        <h3>House Blend</h3>
+        <p class="menu-origin">Rwanda + Brazil · Medium-Dark</p>
+        <div class="notes-row">
+          <span class="note-pill">Hazelnut</span>
+          <span class="note-pill">Dark choc</span>
+          <span class="note-pill">Caramel</span>
+        </div>
+        <p class="menu-price">R38</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-image"></div>
+    <div>
+      <p class="eyebrow" style="color:var(--ember);">Our Story</p>
+      <h2>Started in a garage. Still roasting like it.</h2>
+      <p>Kindred began in 2019 with one secondhand roaster and a stubborn belief that Durban deserved coffee as good as anywhere in the world. Six years later, the roaster's bigger, but the standard hasn't moved an inch.</p>
+      <p>We still cup every batch before it ships, still pay our farm partners above market rate, and still roast in small enough runs that nothing sits on a shelf going stale.</p>
+      <div class="stat-row">
+        <div class="stat">
+          <strong>6</strong>
+          <span>Years roasting</span>
+        </div>
+        <div class="stat">
+          <strong>11</strong>
+          <span>Farm partners</span>
+        </div>
+        <div class="stat">
+          <strong>21</strong>
+          <span>Day freshness window</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <h2>Come sit with us</h2>
+    <p>Pull up a stool at the roastery, or take a bag home. Either way, the coffee's the same.</p>
+    <a href="#" class="btn btn-primary">Get Directions</a>
+    <div class="visit-details">
+      <div class="visit-detail">
+        <strong>Address</strong>
+        14 Umgeni Road, Durban
+      </div>
+      <div class="visit-detail">
+        <strong>Hours</strong>
+        Mon–Sat, 7am–4pm
+      </div>
+      <div class="visit-detail">
+        <strong>Contact</strong>
+        hello@kindredcoffee.co.za
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Kindred Coffee Roasters © 2026 — Durban, South Africa
+  </div>
+</footer>
+
+</body>
+</html>
